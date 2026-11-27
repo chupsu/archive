@@ -2998,7 +2998,7 @@ var nouislider = __webpack_require__(476);
 // EXTERNAL MODULE: ./node_modules/tippy.js/dist/tippy.esm.js
 var tippy_esm = __webpack_require__(504);
 // EXTERNAL MODULE: ./node_modules/clipboard/dist/clipboard.js
-var clipboard = __webpack_require__(576);
+var dist_clipboard = __webpack_require__(576);
 // EXTERNAL MODULE: ./node_modules/masonry-layout/masonry.js
 var masonry = __webpack_require__(994);
 ;// ./src/js/script.js
@@ -3023,7 +3023,7 @@ var masonry = __webpack_require__(994);
 
 window.Swiper = swiper_bundle/* default */.A;
 window.noUiSlider = nouislider/* default */.Ay;
-window.ClipboardJS = clipboard;
+window.ClipboardJS = dist_clipboard;
 window.Masonry = masonry;
 
 window.addEventListener('load', function () {
@@ -3051,7 +3051,29 @@ window.addEventListener('load', function () {
     },
   });
 
-  new clipboard('[data-clipboard-text]');
+  const clipboard = new dist_clipboard('[data-clipboard-text]');
+
+  let copiedTippy = null;
+  let copiedTimer = null;
+
+  clipboard.on('success', (e) => {
+    if (copiedTippy) copiedTippy.destroy();
+
+    copiedTippy = (0,tippy_esm/* default */.Ay)(e.trigger, {
+      content: '<span class="icon-check _is-copied">Скопировано</span>',
+      allowHTML: true,
+      trigger: 'manual',
+      placement: 'top',
+      arrow: false,
+      theme: 'copied',
+      onShow(instance) {
+        clearTimeout(copiedTimer);
+        copiedTimer = setTimeout(() => instance.hide(), 1000);
+      },
+    });
+
+    copiedTippy.show();
+  });
 
   const HEADER = document.querySelector('.header');
   const HEADER_TOP = document.querySelector('.header__top');
