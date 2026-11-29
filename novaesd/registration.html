@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
   <head>
     <meta charset="UTF-8">
@@ -1221,6 +1221,13 @@
                         </span>
                       </label>
                     </div>
+                    <div class="user-form__box user-form__box_agree">
+                      <label class="checkbox checkbox_small">
+                        <input class="checkbox__input" type="checkbox">
+                        <span class="checkbox__icon icon-check"></span>
+                        <span class="checkbox__body">Хочу стать дилером</span>
+                      </label>
+                    </div>
                     <div class="user-form__box user-form__box_action">
                       <button class="user-form__btn btn btn_main" type="submit">
                         Зарегистрироваться
@@ -1398,6 +1405,34 @@
       </script>
     </div>
 
+    <button class="_seo" type="button" data-popup="#diller-popup"></button>
+    <div class="popup" id="diller-popup">
+      <div class="popup__body popup__body_small">
+        <button class="popup__close icon-close" type="button" title="Закрыть окно" data-popup-close>
+          <span class="_seo">Закрыть окно</span>
+        </button>
+        <div class="popup__inner">
+          <div class="popup__head">
+            <h3 class="popup__title _h3">Заявка отправлена!</h3>
+          </div>
+          <div class="popup__content">
+            <div class="user-form">
+              <div class="user-form__body">
+                <div class="user-form__box user-form__box_main">
+                  <p class="user-form__text">
+                    Спасибо за интерес к сотрудничеству. Наш менеджер скоро свяжется с вами
+                    и расскажет о дальнейших шагах.
+                  </p>
+                </div>
+                <div class="user-form__box user-form__box_action">
+                  <button class="user-form__btn btn btn_main" type="button">Хорошо</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="popup" id="callback-popup">
       <div class="popup__body popup__body_normal">
         <button class="popup__close icon-close" type="button" title="Закрыть окно" data-popup-close>
