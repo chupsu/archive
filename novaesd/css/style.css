@@ -2369,7 +2369,9 @@ input[type=radio] ~ .checkbox__icon::before {
   margin-bottom: 0;
 }
 ._wysiwyg a {
-  color: var(--color-accent);
+  color: var(--color-shadow-600);
+  -webkit-text-decoration: underline;
+  text-decoration: underline;
 }
 ._wysiwyg ol,
 ._wysiwyg ul {
@@ -2384,7 +2386,7 @@ input[type=radio] ~ .checkbox__icon::before {
 ._wysiwyg blockquote {
   padding: 18px;
   color: var(--color-neutral);
-  background-color: var(--color-accent);
+  background-color: var(--color-main);
   border-radius: var(--size-14);
 }
 ._wysiwyg blockquote > * {
@@ -2411,7 +2413,7 @@ input[type=radio] ~ .checkbox__icon::before {
   text-align: center;
 }
 ._wysiwyg table th {
-  font-weight: 500;
+  font-weight: 400;
   text-align: left;
 }
 ._wysiwyg_tech ol {
@@ -7003,11 +7005,11 @@ input[type=radio] ~ .cart-extra__icon {
   margin-bottom: 54px;
 }
 .error-page__img {
-  aspect-ratio: 468/212;
+  aspect-ratio: 480/212;
   object-fit: contain;
 }
 .error-page__text {
-  max-width: 400px;
+  max-width: 406px;
   font-size: var(--text-normal);
 }
 .error-page__text:not(:last-child) {
@@ -7212,7 +7214,7 @@ input[type=radio] ~ .cart-extra__icon {
     border-radius: var(--radius-large);
   }
   .error-page__media {
-    width: 340px;
+    width: 350px;
   }
 }
 @media (min-width: 479.98px) and (max-width: 767.98px){
@@ -8989,7 +8991,7 @@ html {
     padding: calc(2 * var(--gap-section-medium)) 0 calc(3 * var(--gap-section-small));
   }
   .error-page__media {
-    width: 400px;
+    width: 420px;
   }
   .error-page__media:not(:last-child) {
     margin-bottom: var(--gap-section-medium);
@@ -9842,7 +9844,7 @@ html {
     min-height: 640px;
   }
   .error-page__media {
-    width: 468px;
+    width: 480px;
   }
 }
 @media (min-width: 2239.98px){
@@ -10466,10 +10468,10 @@ html {
     padding: 48px;
   }
   .error-page__media {
-    width: 654px;
+    width: 672px;
   }
   .error-page__text {
-    max-width: 560px;
+    max-width: 568px;
   }
 }
 @media (max-width: 1599.98px){
