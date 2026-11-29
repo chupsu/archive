@@ -3078,8 +3078,8 @@ window.addEventListener('load', function () {
   const HEADER = document.querySelector('.header');
   const HEADER_TOP = document.querySelector('.header__top');
   const USER_BAR = document.querySelector('.user-bar');
-  let adaptiveFixTimeout;
-  let previousWindowWidth = window.innerWidth;
+  let resizeRaf = null;
+  let prevWidth = window.innerWidth;
   const $md2 = 1023.98;
   const $md3 = 767.98;
   const $md4 = 575.98;
@@ -3099,36 +3099,43 @@ window.addEventListener('load', function () {
   });
 
   const adaptiveFix = () => {
-    const currentWindowWidth = window.innerWidth;
-    const viewportHeight = window.visualViewport?.height || window.innerHeight;
+    const currentWidth = window.innerWidth;
+    const currentHeight = window.innerHeight;
+    const isHorizontalResize = currentWidth !== prevWidth;
+    prevWidth = currentWidth;
 
+    document.documentElement.style.setProperty('--width-page', `${currentWidth}px`);
+    document.documentElement.style.setProperty('--height-page', `${currentHeight}px`);
     document.documentElement.style.setProperty('--height-header', `${HEADER.offsetHeight}px`);
     document.documentElement.style.setProperty('--height-header-top', `${HEADER_TOP.offsetHeight}px`);
-    document.documentElement.style.setProperty('--width-page', `${window.innerWidth}px`);
-    document.documentElement.style.setProperty('--height-page', `${viewportHeight}px`);
     document.documentElement.classList.toggle('_is-scroll', document.documentElement.scrollTop > 56);
 
-    if (window.innerWidth < $md2) {
+    if (currentWidth < $md2) {
       document.documentElement.style.setProperty('--height-userbar', `${USER_BAR.offsetHeight}px`);
     } else {
-      document.documentElement.style.setProperty('--height-userbar', ``);
+      document.documentElement.style.removeProperty('--height-userbar');
     }
 
-    if (currentWindowWidth !== previousWindowWidth) {
-      previousWindowWidth = currentWindowWidth;
-
+    if (isHorizontalResize) {
       showAllInit(wrappedTextWidth);
       wrappedTextWidth();
     }
   };
   adaptiveFix();
 
-  function handleResize() {
+  const handleResize = () => {
     document.documentElement.classList.remove('_is-scroll');
+    HEADER.getAnimations?.({ subtree: true }).forEach((animation) => {
+      if (typeof CSSTransition === 'function' && animation instanceof CSSTransition) animation.finish();
+    });
 
-    if (adaptiveFixTimeout) clearTimeout(adaptiveFixTimeout);
-    adaptiveFixTimeout = setTimeout(adaptiveFix, 210);
-  }
+    if (resizeRaf) return;
+
+    resizeRaf = requestAnimationFrame(() => {
+      resizeRaf = null;
+      adaptiveFix();
+    });
+  };
 
   class Search {
     constructor(wrapper) {
@@ -3357,6 +3364,21 @@ window.addEventListener('load', function () {
     });
   }
 
+  if (document.querySelector('textarea')) {
+    const textAreas = document.querySelectorAll('textarea');
+
+    textAreas.forEach((textArea) => {
+      textArea.style.overflow = 'hidden';
+      textArea.rows = 1;
+
+      textArea.addEventListener('input', (e) => {
+        e.target.value.length
+          ? (textArea.style.height = textArea.scrollHeight + 'px')
+          : (textArea.style.height = '');
+      });
+    });
+  }
+
   //---------- При клике
   document.addEventListener('click', (e) => {
     const targetElement = e.target;
@@ -3387,23 +3409,16 @@ window.addEventListener('load', function () {
     }
   });
 
-  window.addEventListener('scroll', () => {
-    document.documentElement.classList.toggle('_is-scroll', document.documentElement.scrollTop > 56);
-  });
+  window.addEventListener(
+    'scroll',
+    () => {
+      document.documentElement.classList.toggle('_is-scroll', document.documentElement.scrollTop > 56);
+    },
+    { passive: true },
+  );
 
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', () => {
-      handleResize();
-    });
-  }
-
-  window.addEventListener('resize', () => {
-    handleResize();
-  });
-
-  window.addEventListener('orientationchange', () => {
-    handleResize();
-  });
+  window.addEventListener('resize', handleResize);
+  window.visualViewport?.addEventListener('resize', handleResize);
 
   document.documentElement.classList.toggle(
     '_is-footer-scroll',

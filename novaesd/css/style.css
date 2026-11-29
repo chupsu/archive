@@ -311,6 +311,7 @@
 ._wysiwyg h1,
 ._wysiwyg h2,
 ._wysiwyg h3,
+.cart-card__count,
 .catalog__subtitle,
 .catalog-view__title,
 .filter-choice__reset,
@@ -319,6 +320,7 @@
 .h-categories-slider__link,
 .h-categories-slider__page-link,
 .order__link,
+.order-checkout__title,
 .partners-slider__page-link,
 .relation-slider__page-link,
 .select_btn-sort .select__list-label,
@@ -5546,7 +5548,7 @@ input[type=radio] ~ .checkbox__icon::before {
 }
 .cart__reset {
   position: relative;
-  color: var(--color-accent);
+  color: var(--color-shadow-500);
 }
 .cart__reset::after {
   position: absolute;
@@ -5649,7 +5651,6 @@ input[type=radio] ~ .checkbox__icon::before {
 }
 .cart-card__code {
   font-size: var(--text-small);
-  font-weight: 500;
   line-height: 1;
   color: var(--color-shadow-400);
 }
@@ -5672,17 +5673,15 @@ input[type=radio] ~ .checkbox__icon::before {
 .cart-card__count {
   margin-right: auto;
   font-size: var(--text-normal);
-  font-weight: 600;
-  line-height: 1;
   white-space: nowrap;
 }
 .cart-card__count span {
-  font-weight: 600;
   color: var(--color-shadow-400);
 }
 .cart-card__price {
   min-width: 7.2em;
   margin-left: auto;
+  font-weight: 700;
   text-align: right;
 }
 .cart-card__price span {
@@ -5780,10 +5779,9 @@ input[type=radio] ~ .cart-extra__icon {
   border-radius: 50%;
 }
 .cart-extra__title {
-  font-weight: 600;
+  font-weight: 700;
 }
 .cart-extra__title span {
-  font-weight: 600;
   color: var(--color-shadow-400);
 }
 
@@ -5826,8 +5824,6 @@ input[type=radio] ~ .cart-extra__icon {
 }
 .order-checkout__title {
   font-size: var(--text-small);
-  font-weight: 500;
-  line-height: 1;
   color: var(--color-shadow-500);
 }
 .order-checkout__actions {
@@ -5864,7 +5860,7 @@ input[type=radio] ~ .cart-extra__icon {
   color: var(--color-shadow-500);
 }
 .order-checkout-list__desc {
-  font-weight: 600;
+  font-weight: 700;
   text-align: right;
 }
 
@@ -5969,12 +5965,12 @@ input[type=radio] ~ .cart-extra__icon {
 }
 .ordering-choice__title {
   font-size: var(--text-smallest);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1;
   color: var(--color-shadow-500);
 }
 .ordering-choice__title b {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-main);
 }
 .ordering-choice__text {
@@ -5982,7 +5978,7 @@ input[type=radio] ~ .cart-extra__icon {
 }
 .ordering-choice__price {
   font-size: var(--text-normal);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1;
   white-space: nowrap;
 }
@@ -7842,7 +7838,6 @@ html {
   }
   .order-checkout__title {
     font-size: var(--text-normal);
-    font-weight: 600;
   }
   .ordering__body {
     position: relative;
@@ -9380,18 +9375,15 @@ html {
   }
   .cart-card__code {
     font-size: var(--text-normal);
-    font-weight: 400;
   }
   .cart-card__title {
     font-size: var(--text-medium);
-    font-weight: 500;
   }
   .cart-card__cost {
     gap: var(--size-16);
   }
   .cart-card__count {
     font-size: var(--text-medium);
-    font-weight: 800;
   }
   .cart-card__user-options {
     gap: 18px;
@@ -9410,9 +9402,6 @@ html {
   }
   .cart-extra__icon {
     margin-right: var(--size-16);
-  }
-  .cart-extra__title {
-    font-weight: 800;
   }
   .cart-card-props {
     font-size: var(--text-normal);
@@ -9447,7 +9436,6 @@ html {
   }
   .ordering-choice__title {
     font-size: var(--text-small);
-    font-weight: 400;
   }
   .ordering-choice__title b {
     font-size: var(--text-normal);
@@ -9458,7 +9446,7 @@ html {
   .ordering-choice__price {
     min-width: 5.75em;
     font-size: var(--text-large);
-    font-weight: 800;
+    font-weight: 400;
     text-align: right;
   }
   .ordering-choice__media {
@@ -10508,6 +10496,9 @@ html {
   .catalog__pagination {
     display: none;
   }
+  .cart-extra__title span {
+    font-weight: 400;
+  }
 }
 @media (max-width: 1023.98px){
   ._is-search-open .wrapper::after {
@@ -10924,9 +10915,6 @@ html {
   }
   .cart:first-child .cart__body {
     padding-top: var(--gap-section-small);
-  }
-  .cart-card__price {
-    font-weight: 800;
   }
   .order-checkout__btn_neutral-mob {
     background-color: var(--color-neutral);
