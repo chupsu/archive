@@ -316,9 +316,9 @@
 .catalog-view__title,
 .filter-choice__reset,
 .filtered__btn,
-.geo-data__desc a,
 .h-categories-slider__link,
 .h-categories-slider__page-link,
+.header-contacts__link,
 .order__link,
 .order-checkout__title,
 .partners-slider__page-link,
@@ -939,9 +939,7 @@ html._is-scroll {
 ._wysiwyg h2 b,
 ._wysiwyg h2 strong,
 ._wysiwyg h3 b,
-._wysiwyg h3 strong,
-.geo-data__desc a b,
-.geo-data__desc a strong {
+._wysiwyg h3 strong {
   color: var(--color-accent);
 }
 
@@ -965,8 +963,7 @@ html._is-scroll {
   font-size: var(--title-4);
 }
 
-._h5,
-.geo-data__desc a {
+._h5 {
   font-size: var(--title-5);
 }
 
@@ -2889,8 +2886,6 @@ input[type=radio] ~ .checkbox__icon::before {
 }
 .header-contacts__link {
   font-size: var(--text-medium);
-  font-weight: 700;
-  line-height: 1;
   color: var(--color-main);
 }
 
@@ -5051,23 +5046,13 @@ input[type=radio] ~ .checkbox__icon::before {
 }
 .list-props__name {
   font-size: var(--text-small);
-  line-height: 1.1;
   color: var(--color-shadow-700);
 }
 .list-props__desc {
   font-size: var(--text-normal);
-  line-height: 1;
 }
 .requisites__data .list-props__desc {
   text-align: right;
-}
-.list-props__desc [data-clipboard-text]._is-copied {
-  font-size: 0;
-}
-.list-props__desc [data-clipboard-text]._is-copied::before {
-  font-size: var(--text-normal);
-  line-height: 1.2;
-  content: "\ea07Скопировано";
 }
 
 .product-choice {
@@ -6786,7 +6771,6 @@ input[type=radio] ~ .cart-extra__icon {
   flex-shrink: 0;
   max-width: 40%;
   font-size: var(--text-small);
-  font-weight: 500;
   color: var(--color-shadow-500);
   text-align: right;
 }
@@ -6808,7 +6792,6 @@ input[type=radio] ~ .cart-extra__icon {
 }
 .geo-data__name {
   font-size: var(--text-small);
-  font-weight: 500;
   color: var(--color-shadow-500);
 }
 .geo-data__desc {
@@ -6817,6 +6800,7 @@ input[type=radio] ~ .cart-extra__icon {
   overflow-wrap: break-word;
 }
 .geo-data__desc a {
+  font-weight: 700;
   color: var(--color-main);
 }
 
@@ -6855,6 +6839,7 @@ input[type=radio] ~ .cart-extra__icon {
   flex-direction: column;
   gap: var(--gap-normal);
 }
+
 .about__body {
   position: relative;
   display: flex;
@@ -6891,7 +6876,7 @@ input[type=radio] ~ .cart-extra__icon {
   align-content: start;
 }
 .slogan__head {
-  max-width: calc(16 * var(--title-1));
+  max-width: calc(33 * var(--title-1));
 }
 .slogan__title {
   font-size: var(--text-normal);
@@ -6951,7 +6936,6 @@ input[type=radio] ~ .cart-extra__icon {
   gap: 28px;
   justify-content: space-between;
   padding: 22px;
-  color: var(--color-neutral);
   background-color: var(--color-accent);
   border-radius: var(--radius-medium);
 }
@@ -8078,7 +8062,7 @@ html {
   }
   .ideals__item {
     flex-grow: 1;
-    gap: 32px;
+    gap: 34px;
     width: 30%;
     max-width: calc(50% - 0.5 * var(--gap-normal));
     min-height: 220px;
@@ -8094,8 +8078,7 @@ html {
   }
   .benefits__item {
     flex-grow: 1;
-    gap: 32px;
-    min-height: 260px;
+    gap: 34px;
     padding: 30px;
   }
   .info-cards {
@@ -8926,12 +8909,6 @@ html {
   .requisites__actions {
     align-items: flex-start;
   }
-  .about._mb {
-    margin-bottom: calc(1.4 * var(--gap-section-large));
-  }
-  .about ~ ._mb {
-    margin-bottom: calc(1.4 * var(--gap-section-large));
-  }
   .about__body {
     flex-direction: row;
     gap: 0;
@@ -8946,17 +8923,17 @@ html {
   }
   .about__content_main {
     align-self: start;
-    width: 37.1%;
+    width: 38%;
   }
   .about__content_extra {
     align-self: end;
-    width: 39.4%;
+    width: 40%;
   }
   .about__img {
     object-position: center 88%;
   }
   .slogan__body {
-    grid-template-columns: 43.62% 43.62%;
+    grid-template-columns: 48% 48%;
     align-items: end;
     justify-content: space-between;
   }
@@ -8971,12 +8948,6 @@ html {
   }
   .ideals__btn {
     align-self: flex-start;
-  }
-  .benefits__head {
-    margin-bottom: var(--gap-section-large);
-  }
-  ._mb .benefits__head {
-    margin-bottom: calc(1.4 * var(--gap-section-large));
   }
   .benefits__list {
     gap: var(--gap-small);
@@ -9295,7 +9266,6 @@ html {
   }
   .list-props__name {
     font-size: var(--text-normal);
-    line-height: 1;
   }
   .product-order {
     gap: 30px;
@@ -9581,7 +9551,7 @@ html {
     padding: var(--size-40);
   }
   .ideals__item {
-    gap: 38px;
+    gap: 46px;
     min-height: 248px;
     padding: 34px;
   }
@@ -9592,8 +9562,7 @@ html {
     grid-template-columns: 1fr 1fr 1fr 1fr;
   }
   .benefits__item {
-    gap: 38px;
-    min-height: 318px;
+    gap: 46px;
     padding: 34px;
   }
   .tech {
@@ -10451,13 +10420,12 @@ html {
     min-height: 896px;
   }
   .ideals__item {
-    gap: 52px;
+    gap: 64px;
     min-height: 346px;
     padding: 48px;
   }
   .benefits__item {
-    gap: 52px;
-    min-height: 444px;
+    gap: 64px;
     padding: 48px;
   }
   .tech {
@@ -10489,6 +10457,9 @@ html {
   }
   .cart-extra__title span {
     font-weight: 400;
+  }
+  .benefits__item br {
+    display: none;
   }
 }
 @media (max-width: 1023.98px){
