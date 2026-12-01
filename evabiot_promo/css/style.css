@@ -194,7 +194,8 @@ button > * {
 .btn,
 .btn_brand::before,
 .footer-contacts__desc a,
-.footer-menu__link {
+.footer-menu__link,
+.hero__media img {
   transition-duration: var(--transition-duration);
   transition-property: color, background-color, border-color, opacity, transform;
 }
@@ -332,13 +333,6 @@ button > * {
   --color-brand: var(--color-neutral);
   padding: calc(0.2 * var(--height-btn)) var(--height-btn);
 }
-.btn_brand:focus-visible {
-  outline: none;
-}
-.btn_brand:focus-visible::before {
-  transform: scale(1.025);
-  animation-duration: 1.5s;
-}
 .btn_brand::after,
 .btn_brand::before {
   position: absolute;
@@ -378,11 +372,24 @@ button > * {
 .hero__item {
   position: relative;
 }
+.hero__link {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.hero__link:focus-visible {
+  outline: none;
+}
+.hero__link:focus-visible ~ .hero__media img {
+  transform: scale(1.05);
+}
 .hero__media {
   position: absolute;
   inset: 0;
+  overflow: hidden;
 }
 .hero__media img {
+  --transition-duration: 0.66s;
   height: 100%;
   object-fit: cover;
 }
@@ -555,7 +562,7 @@ button > * {
     --text-1: clamp( 14px , 12.374px + 0.452vw , 17px );
   }
   .hero__content {
-    min-height: clamp( 350px , 138.566px + 58.735vw , 740px );
+    min-height: clamp( 360px , 153.987px + 57.229vw , 740px );
     padding-top: clamp( 29px , 15.447px + 3.765vw , 54px );
     padding-right: clamp( 23px , 11.615px + 3.163vw , 44px );
     padding-left: clamp( 23px , 11.615px + 3.163vw , 44px );
@@ -853,11 +860,11 @@ button > * {
 }
 @media (max-width: 359.98px) {
   .hero__content {
-    min-height: 350px;
     padding-top: 29px;
     padding-right: 23px;
     padding-bottom: 19px;
     padding-left: 23px;
+    min-height: 400px;
   }
   .hero__head {
     gap: 12px;
@@ -888,15 +895,14 @@ button > * {
   }
 }
 @media (any-hover: hover) {
-  .btn_brand:not(:active):hover::before {
-    transform: scale(1.025);
-    animation-duration: 1.5s;
-  }
   .btn_pink:not(:active):hover {
     background-color: var(--color-pink-dark);
   }
   .btn_pink:active {
     background-color: var(--color-pink-darkest);
+  }
+  .hero__link:not(:active):hover ~ .hero__media img {
+    transform: scale(1.05);
   }
   .footer-menu__link:not(:active):hover {
     color: var(--color-pink-dark);
