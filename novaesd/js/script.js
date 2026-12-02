@@ -406,6 +406,45 @@ function tabs() {
       tabsBlock.addEventListener('click', setTabsAction);
       initTabs(tabsBlock);
     });
+    // Получение табов с медиа-запросами (режим спойлеров на мобильных)
+    let mdQueriesArray = dataMediaQueries(tabs, 'tabs');
+    if (mdQueriesArray && mdQueriesArray.length) {
+      mdQueriesArray.forEach((mdQueriesItem) => {
+        // Событие
+        mdQueriesItem.matchMedia.addEventListener('change', function () {
+          setTitlePosition(mdQueriesItem.itemsArray, mdQueriesItem.matchMedia);
+        });
+        setTitlePosition(mdQueriesItem.itemsArray, mdQueriesItem.matchMedia);
+      });
+    }
+  }
+  // Перенос контента к заголовкам: табы становятся спойлерами
+  function setTitlePosition(tabsMediaArray, matchMedia) {
+    tabsMediaArray.forEach((tabsMediaItem) => {
+      tabsMediaItem = tabsMediaItem.item;
+      let tabsTitles = tabsMediaItem.querySelector('[data-tabs-titles]');
+      let tabsContent = tabsMediaItem.querySelector('[data-tabs-body]');
+      let tabsTitleItems = tabsMediaItem.querySelectorAll('[data-tabs-title]');
+      let tabsContentItems = tabsMediaItem.querySelectorAll('[data-tabs-item]');
+      tabsTitleItems = Array.from(tabsTitleItems).filter(
+        (item) => item.closest('[data-tabs]') === tabsMediaItem,
+      );
+      tabsContentItems = Array.from(tabsContentItems).filter(
+        (item) => item.closest('[data-tabs]') === tabsMediaItem,
+      );
+      tabsContentItems.forEach((tabsContentItem, index) => {
+        if (matchMedia.matches) {
+          tabsTitles.append(tabsTitleItems[index]);
+          tabsTitles.append(tabsContentItem);
+          tabsMediaItem.classList.add('_tab-spoller');
+          tabsMediaItem.dataset.tabsAnimate = '';
+        } else {
+          tabsContent.append(tabsContentItem);
+          tabsMediaItem.classList.remove('_tab-spoller');
+          delete tabsMediaItem.dataset.tabsAnimate;
+        }
+      });
+    });
   }
   // Работа с контентом
   function initTabs(tabsBlock) {
@@ -481,6 +520,14 @@ function tabs() {
           : null;
         tabActiveTitle.length ? tabActiveTitle[0].classList.remove('_tab-active') : null;
         tabTitle.classList.add('_tab-active');
+        setTabsStatus(tabsBlock);
+      } else if (
+        tabTitle.classList.contains('_tab-active') &&
+        tabsBlock.classList.contains('_tab-spoller') &&
+        !tabsBlock.querySelector('._slide')
+      ) {
+        // Сворачивание по клику по активному заголовку (режим спойлера)
+        tabTitle.classList.remove('_tab-active');
         setTabsStatus(tabsBlock);
       }
       e.preventDefault();
@@ -3242,8 +3289,7 @@ window.addEventListener('load', function () {
       if (attr == 'search' && document.documentElement.closest(`._is-${attr}-open`)) {
         headerSearch.input.focus();
       }
-    }
-    if (document.documentElement.closest(`._is-${attr}-open`) && !target.closest(`.${attr}`)) {
+    } else if (document.documentElement.closest(`._is-${attr}-open`) && !target.closest(`.${attr}`)) {
       document.documentElement.classList.remove(`_is-${attr}-open`);
     }
   };
@@ -3383,6 +3429,7 @@ window.addEventListener('load', function () {
   document.addEventListener('click', (e) => {
     const targetElement = e.target;
 
+    dataAction(targetElement, 'catalog-menu');
     dataAction(targetElement, 'search');
     dataAction(targetElement, 'filters');
     dataAction(targetElement, 'filter-sort');
